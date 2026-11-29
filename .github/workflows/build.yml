@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q organtrade.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.0"
+          build-root-directory: organtrade
+      - run: gradle build
+        working-directory: organtrade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organtrade-mod
+          path: organtrade/build/libs/*.jar
